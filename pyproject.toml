@@ -1,0 +1,34 @@
+[project]
+name = "ticketfast"
+version = "0.1.0"
+description = "Sistema de reserva de boletos - TicketFast"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.29",
+    "sqlalchemy>=2.0",
+    "psycopg2-binary>=2.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "httpx>=0.27",
+    "testcontainers[postgres]>=4.0",
+    "pytest-timeout>=2.3",
+    "pytest-playwright>=0.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+pythonpath = ["."]
+markers = [
+    "integration: pruebas que requieren base de datos real via TestContainers",
+    "system: pruebas end-to-end contra el sistema levantado en contenedores",
+    "e2e: pruebas de interfaz de usuario con Playwright",
+]
